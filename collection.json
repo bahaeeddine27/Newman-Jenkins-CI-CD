@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "9bd1882d-0f6b-44b1-ae95-37b6d11a06c1",
+    "name": "Categorie",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52536480",
+    "_collection_link": "https://go.postman.co/collection/52536480-9bd1882d-0f6b-44b1-ae95-37b6d11a06c1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create categorie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "pm.test(\"Request body = Response body\",function(){\r",
+              "    let requestBody = JSON.parse(pm.request.body.raw);\r",
+              "    let responseBody = pm.response.json();\r",
+              "\r",
+              "    pm.expect(responseBody.name).to.eql(requestBody.name);\r",
+              "    pm.expect(responseBody.slug).to.eql(requestBody.slug);\r",
+              "    let response = pm.response.json();\r",
+              "    pm.collectionVariables.set(\"categoryId\", response.id);\r",
+              "    pm.collectionVariables.set(\"categoryName\", response.name);\r",
+              "    pm.collectionVariables.set(\"categorySlug\", response.slug);\r",
+              "})\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Category {{$randomFirstName}}\",\r\n    \"slug\": \"category-{{$randomAlphaNumeric}}\",\r\n    \"parent_id\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.practicesoftwaretesting.com/categories",
+          "protocol": "https",
+          "host": [
+            "api",
+            "practicesoftwaretesting",
+            "com"
+          ],
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Categorie By Id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Response Body est correct\", function () {\r",
+              "\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.id).to.eql(pm.collectionVariables.get(\"categoryId\"));\r",
+              "    pm.expect(response.name).to.eql(pm.collectionVariables.get(\"categoryName\"));\r",
+              "    pm.expect(response.slug).to.eql(pm.collectionVariables.get(\"categorySlug\"));\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.practicesoftwaretesting.com/categories/tree/{{categoryId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "practicesoftwaretesting",
+            "com"
+          ],
+          "path": [
+            "categories",
+            "tree",
+            "{{categoryId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "categoryName",
+      "value": ""
+    },
+    {
+      "key": "categorySlug",
+      "value": ""
+    }
+  ]
+}
